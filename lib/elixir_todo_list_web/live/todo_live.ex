@@ -49,6 +49,25 @@ defmodule ElixirTodoListWeb.TodoLive do
     {:noreply, socket_atualizado}
   end
 
+  # Captura o clique no botão "×" de uma tarefa
+  # O phx-value-id={task.id} envia o id da tarefa nos parâmetros do evento
+  @impl true
+  def handle_event("delete", %{"id" => id}, socket) do
+    # 1. Busca a tarefa no banco (retorna nil se não existir)
+    task = Repo.get(Task, id)
+
+    # 2. Se encontrou, remove do banco
+    if task, do: Repo.delete(task)
+
+    # 3. Recarrega a lista e avisa o usuário
+    socket =
+      socket
+      |> assign(:tasks, Repo.all(Task))
+      |> put_flash(:info, "Tarefa removida com sucesso!")
+
+    {:noreply, socket}
+  end
+
   # render/1 define o HTML que será exibido
     @impl true
   def render(assigns) do
@@ -77,6 +96,15 @@ defmodule ElixirTodoListWeb.TodoLive do
               <span class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
                 {task.title}
               </span>
+
+              <%!-- Botão de exclusão: dispara o evento "delete" com o id da tarefa --%>
+              <.button
+                phx-click="delete"
+                phx-value-id={task.id}
+                class="!p-2 !bg-red-600 hover:!bg-red-700 text-white font-bold rounded-full"
+              >
+                &times;
+              </.button>
             </li>
           </ul>
         </div>
