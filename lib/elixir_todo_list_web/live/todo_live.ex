@@ -136,7 +136,11 @@ defmodule ElixirTodoListWeb.TodoLive do
                   />
 
                   <%!-- Um <label> separado para controle total do estilo --%>
-                  <label class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
+                  <label class={
+                    if task.completed,
+                      do: "line-through text-gray-400 italic",
+                      else: "text-gray-900 font-medium"
+                  }>
                     {task.title}
                   </label>
                 </div>
@@ -146,7 +150,7 @@ defmodule ElixirTodoListWeb.TodoLive do
                 type="button"
                 phx-click="delete"
                 phx-value-id={task.id}
-                class="!p-2 !bg-red-600 hover:!bg-red-700 text-white font-bold rounded-full"
+                class="!p-1 !bg-red-500 hover:!bg-red-700"
               >
                 &times;
               </.button>
