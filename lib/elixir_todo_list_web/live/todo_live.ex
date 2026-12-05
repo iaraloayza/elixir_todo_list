@@ -96,9 +96,9 @@ defmodule ElixirTodoListWeb.TodoLive do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash}>
-      <div class="w-full max-w-lg mx-auto mt-12 p-6 bg-white rounded-lg shadow-md">
-        <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">
-          Minha Lista de Tarefas (com DB!)
+      <div class="w-full max-w-lg mx-auto p-6 bg-base-100 border border-base-300 rounded-box shadow-md">
+        <h1 class="text-3xl font-bold mb-6 text-center text-base-content">
+          Minha Lista de Tarefas
         </h1>
 
         <%!-- O formulário agora usa @form --%>
@@ -109,16 +109,22 @@ defmodule ElixirTodoListWeb.TodoLive do
             label="Nova Tarefa"
             placeholder="O que precisa ser feito?"
           />
-          <.button variant="primary" phx-disable-with="Salvando...">Adicionar Tarefa</.button>
+          <.button variant="primary" class="btn btn-primary w-full" phx-disable-with="Salvando...">
+            Adicionar Tarefa
+          </.button>
         </.form>
 
         <%!-- A LISTA DE TAREFAS --%>
         <div class="mt-8">
-          <ul id="task-list">
+          <p :if={@tasks == []} class="py-6 text-center text-base-content/60">
+            Nenhuma tarefa ainda. Que tal adicionar a primeira?
+          </p>
+
+          <ul id="task-list" class="divide-y divide-base-300">
             <li
               :for={task <- @tasks}
               id={"task-#{task.id}"}
-              class="flex justify-between items-center p-3 border-b"
+              class="flex justify-between items-center gap-3 py-3"
             >
               <% task_form = Task.changeset(task, %{}) |> to_form(id: "task-#{task.id}") %>
 
@@ -128,32 +134,35 @@ defmodule ElixirTodoListWeb.TodoLive do
                 phx-value-id={task.id}
                 class="flex-grow"
               >
-                <div class="flex items-center space-x-4">
+                <%!-- [&_.fieldset]:mb-0 tira a margem que o <.input> coloca embaixo do checkbox --%>
+                <div class="flex items-center gap-3 [&_.fieldset]:mb-0">
                   <.input
                     type="checkbox"
                     field={task_form[:completed]}
-                    class="flex-shrink-0"
+                    class="checkbox checkbox-primary checkbox-sm shrink-0"
                   />
 
                   <%!-- Um <label> separado para controle total do estilo --%>
                   <label class={
                     if task.completed,
-                      do: "line-through text-gray-400 italic",
-                      else: "text-gray-900 font-medium"
+                      do: "line-through text-base-content/50 italic",
+                      else: "text-base-content font-medium"
                   }>
                     {task.title}
                   </label>
                 </div>
               </.form>
 
-              <.button
+              <%!-- Botão HTML comum (e não <.button>) para poder usar type="button" --%>
+              <button
                 type="button"
                 phx-click="delete"
                 phx-value-id={task.id}
-                class="!p-1 !bg-red-500 hover:!bg-red-700"
+                class="btn btn-ghost btn-sm btn-circle text-error"
+                aria-label="Excluir tarefa"
               >
-                &times;
-              </.button>
+                <.icon name="hero-trash" class="size-4" />
+              </button>
             </li>
           </ul>
         </div>
