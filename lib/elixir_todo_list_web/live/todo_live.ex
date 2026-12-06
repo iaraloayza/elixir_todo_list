@@ -126,7 +126,7 @@ defmodule ElixirTodoListWeb.TodoLive do
               id={"task-#{task.id}"}
               class="flex justify-between items-center gap-3 py-3"
             >
-              <% task_form = Task.changeset(task, %{}) |> to_form(id: "task-#{task.id}") %>
+              <% task_form = Task.changeset(task, %{}) |> to_form(id: "task-form-#{task.id}") %>
 
               <.form
                 for={task_form}
