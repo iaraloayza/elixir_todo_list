@@ -1,7 +1,7 @@
 # Todo List — Elixir + Phoenix LiveView
 **Alunas:** Ana Iara Loayza e Milena Neves
 
-🎥 **Vídeo de apresentação:** [LINK]
+🎥 **Vídeo de apresentação:** (https://www.youtube.com/watch?v=UUOjtIZJvxo)
 
 **Tutorial original:** [Como Criar um App Todo List com Elixir e LiveView do Zero](https://lambdageo-edu.github.io/lambdageo-tutorials/elixir/)
 
